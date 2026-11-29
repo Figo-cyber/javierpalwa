@@ -382,6 +382,11 @@ footer{position:relative;z-index:1;background:var(--nav);color:#e8f3ea;text-alig
 #d3{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;z-index:1}
 #d3:active{cursor:grabbing}
 </style>
+.pol .pic{overflow:hidden}
+.pol .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.pol:hover .pic img{transform:scale(1.08)}
+.lbimg{overflow:hidden}
+.lbimg img{max-width:100%;max-height:70vh;display:block;object-fit:contain;margin:0 auto}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
@@ -836,24 +841,25 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)cols.forEach((c,
 /* ===== Galeri jemuran =====
    Mau pakai foto sungguhan? Tambahkan  img:'nama-foto.jpg'  pada item di bawah. */
 const works=[
-  {t:'Komik Favorit',d:'Komik yang paling bikin aku lupa waktu saat membacanya.',i:'book',c:'linear-gradient(135deg,#7a3f48,#c98a8c)'},
-  {t:'Anime Pilihan',d:'Anime dengan cerita paling seru yang pernah kutonton.',i:'tv',c:'linear-gradient(135deg,#503a78,#8a70b8)'},
-  {t:'Game Terbaik',d:'Game yang paling sering kumainkan bersama teman.',i:'game',c:'linear-gradient(135deg,#2f5f8a,#5f9ac4)'},
-  {t:'Film Pilihan',d:'Film dengan petualangan paling berkesan buatku.',i:'film',c:'linear-gradient(135deg,#8a4a30,#d9895a)'},
-  {t:'Koleksi Bacaan',d:'Tumpukan komik yang terus bertambah.',i:'shelf',c:'linear-gradient(135deg,#3d6b45,#7fb27a)'},
-  {t:'Suasana Asrama',d:'Kebersamaan bersama teman-teman di asrama.',i:'home',c:'linear-gradient(135deg,#2c3a6e,#5d6fb0)'}
+  {src:'javier.png'},
+  {src:'javier1.png'},
+  {src:'javier2.png'}
+];
 ];
 const gal=document.getElementById('gal'),lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbt=document.getElementById('lbt'),lbd=document.getElementById('lbd');
 let gi=0;
 const bg=w=>w.img?'url('+w.img+') center/cover':w.c;
 const rots=[-4,3,-2,4,-3,2];
 works.forEach((w,i)=>{const b=document.createElement('button');b.className='pol';b.type='button';b.style.setProperty('--r',rots[i%6]+'deg');b.style.animationDelay=(-i*.8)+'s';
-  b.innerHTML='<div class="pic" style="background:'+bg(w)+'">'+(w.img?'':ic(w.i))+'</div><h3>'+w.t+'</h3><p>'+w.d+'</p>';
+  b.innerHTML='<div class="pic"><img src="'+w.src+'" alt="Galeri '+(i+1)+'"></div>';
   b.onclick=()=>openLb(i);gal.appendChild(b)});
 const cloth=document.getElementById('cloth');
 document.getElementById('gl').onclick=()=>cloth.scrollBy({left:-300,behavior:'smooth'});
 document.getElementById('gr').onclick=()=>cloth.scrollBy({left:300,behavior:'smooth'});
-function openLb(i){gi=(i+works.length)%works.length;const w=works[gi];lbimg.style.background=bg(w);lbimg.innerHTML=w.img?'':ic(w.i);lbt.textContent=w.t;lbd.textContent=w.d;lb.classList.add('open')}
+function openLb(i){gi=(i+works.length)%works.length;const w=works[gi];
+  lbimg.innerHTML='<img src="'+w.src+'" alt="Galeri '+(gi+1)+'">';
+  lbt.textContent='';lbd.textContent='';
+  lb.classList.add('open')}
 const closeLb=()=>lb.classList.remove('open');
 document.getElementById('lbx').onclick=closeLb;
 document.getElementById('lbp').onclick=()=>openLb(gi-1);
